@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    </head>
+    <body>
+<!--        <h3>Hello World</h3>-->
+<!--        <div class="container">-->
+<!--            <div class="research"  style="text-align: center;">-->
+<!--                <input class="greet-1" type="text" id="UserName" placeholder="请输入ID" onkeydown="handleEnterKey(event)">-->
+<!--                <button onclick="goToUserPage()">跳转</button>-->
+<!--                <button onclick="window.location.href='/content'">查看更多房源</button>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div>-->
+<!--            <input type="text" id="houseID" placeholder="请输入 房屋ID">-->
+<!--            <button onclick="map()">查看房屋地图</button>-->
+<!--        </div>-->
+
+        <div class="headline_div">
+            <h1 class="headline">欢迎使用本网站～</h1>
+        </div>
+        <div class="research bar">
+            <input class="type" type="text" id="houseRequire" placeholder="请在此处输入" onkeydown="">
+            <button onclick="searchHouse()">搜索</button> <!-- onclick 定义为查询函数 -->
+        </div>
+        <div class="big pictures">
+
+        </div>
+        <div>
+<!--            <button onclick="map()"-->
+        </div>
+        <div class="map_test_div">
+            <button class="map_test" onclick="test()">地图-test</button>
+        </div>
+        <div> <!-- 默认目录 -->
+            <div class="house-block">
+                <h3>整租·临汾路1564弄 1室0厅 南</h3>
+                <div class="info">
+                    <p><span>房源ID：</span>SH1740972001931034624</p>
+                    <p><span>租金：</span>3700 元/月</p>
+                    <p><span>小区：</span>临汾路1564弄</p>
+                    <p><span>面积：</span>34.97 ㎡</p>
+                    <p><span>坐标：</span>121.443648,31.316712</p>
+                    <p><span>链接：</span><a href="http://sh.lianjia.com/zufang/SH1740972001931034624.html" target="_blank">http://sh.lianjia.com/zufang/SH1740972001931034624.html</a></p>
+                </div>
+            </div>
+            <div class="house-block">
+                <h3>整租·阳景小区 1室1厅 南</h3>
+                <div class="info">
+                    <p><span>房源ID：</span>SH1722464344249204736</p>
+                    <p><span>租金：</span>3800 元/月</p>
+                    <p><span>小区：</span>阳景小区</p>
+                    <p><span>面积：</span>31.16 ㎡</p>
+                    <p><span>坐标：</span>121.46428,31.324672</p>
+                    <p><span>链接：</span><a href="http://sh.lianjia.com/zufang/SH1722464344249204736.html" target="_blank">http://sh.lianjia.com/zufang/SH1722464344249204736.html</a></p>
+                </div>
+            </div>
+            <div class="house-block">
+                <h3>整租·闻喜路1223弄 1室0厅 南</h3>
+                <div class="info">
+                    <p><span>房源ID：</span>SH1712688554091479040</p>
+                    <p><span>租金：</span>3600 元/月</p>
+                    <p><span>小区：</span>闻喜路1223弄</p>
+                    <p><span>面积：</span>34.25 ㎡</p>
+                    <p><span>坐标：</span>121.448334,31.312907</p>
+                    <p><span>链接：</span><a href="http://sh.lianjia.com/zufang/SH1712688554091479040.html" target="_blank">http://sh.lianjia.com/zufang/SH1712688554091479040.html</a></p>
+                </div>
+            </div>
+            <div class="house-block">
+                <h3>整租·兴新小区 1室1厅 南</h3>
+                <div class="info">
+                    <p><span>房源ID：</span>SH1709418207967707136</p>
+                    <p><span>租金：</span>3800 元/月</p>
+                    <p><span>小区：</span>兴新小区</p>
+                    <p><span>面积：</span>31.21 ㎡</p>
+                    <p><span>坐标：</span>121.468887,31.259116</p>
+                    <p><span>链接：</span><a href="http://sh.lianjia.com/zufang/SH1709418207967707136.html" target="_blank">http://sh.lianjia.com/zufang/SH1709418207967707136.html</a></p>
+                </div>
+            </div>
+            <div class="house-block">
+                <h3>整租·平顺小区 1室1厅 南</h3>
+                <div class="info">
+                    <p><span>房源ID：</span>SH1737328704696090624</p>
+                    <p><span>租金：</span>3800 元/月</p>
+                    <p><span>小区：</span>平顺小区</p>
+                    <p><span>面积：</span>32.75 ㎡</p>
+                    <p><span>坐标：</span>121.460091,31.317097</p>
+                    <p><span>链接：</span><a href="http://sh.lianjia.com/zufang/SH1737328704696090624.html" target="_blank">http://sh.lianjia.com/zufang/SH1737328704696090624.html</a></p>
+                </div>
+            </div>
+        </div> <!-- 默认目录结束 -->
+
+        <script src="{{ url_for('static', filename='js/home.js') }}"></script><!-- 不同文件可使用相同格式引用js -->
+    </body>
+</html>

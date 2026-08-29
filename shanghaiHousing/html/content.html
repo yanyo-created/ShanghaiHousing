@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>静安租房房源目录</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/content.css') }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+        .house-block {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .house-block h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        .info {
+            line-height: 1.7;
+            color: #444;
+        }
+        .info span {
+            color: #666;
+            margin-right: 8px;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">静安租房房源列表</h1>
+    <div class="toolbar">
+        <input id="prompt" type="text">
+        <button onclick="refresh()">搜索</button>
+    </div>
+    <div id="house-list"></div>
+    <script src="{{ url_for('static', filename='js/content.js') }}"></script>
+</body>
+</html>

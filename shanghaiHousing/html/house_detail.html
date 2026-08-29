@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+    <p><strong>房屋ID：</strong><span id="id">---</span></p>
+    <p><strong>房屋地址：</strong><span id="location">---</span></p>
+    <p><strong>房屋单价：</strong><span id="price">---</span></p>
+    <p><strong></strong></p>
+
+    <script>
+        // 核心函数：读取URL ID + 加载JSON + 渲染内容（无任何错误处理）
+        const HouseID = "{{ HouseID }}";
+        async function loadContentFromURL() {
+            const response = await fetch(`/detail/${HouseID}.json`);
+            const data = await response.json();
+
+            // 3. 填充内容到页面（直接赋值，不做任何异常判断）
+            document.getElementById('id').textContent = data.id;
+            document.getElementById('location').textContent = data.location;
+            document.getElementById('price').textContent = data.price;
+        }
+        window.onload = loadContentFromURL;
+    </script>
+</body>
+</html>

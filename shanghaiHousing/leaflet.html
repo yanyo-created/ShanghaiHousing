@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Leaflet 附近搜索</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    #map { height: 600px; width: 100%; }
+    .controls { margin: 10px 0; }
+    button { padding: 8px 16px; margin: 0 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <button onclick="searchSubway()">地铁</button>
+    <button onclick="searchMall()">商场</button>
+    <button onclick="searchFood()">餐厅</button>
+  </div>
+  <div id="map"></div>
+
+  <script>
+    // 中心点（北京）
+    const lat = 39.9042;
+    const lon = 116.4074;
+
+    // 初始化地图
+    const map = L.map('map').setView([lat, lon], 15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // 中心点标记
+    L.marker([lat, lon]).addTo(map).bindPopup("我的位置").openPopup();
+
+    // 存放搜索结果
+    let markerLayer = L.layerGroup().addTo(map);
+
+    // 清除旧点
+    function clearMarkers() {
+      markerLayer.clearLayers();
+    }
+
+    // 核心：调用 Overpass API 搜索附近 POI
+    async function searchPOI(query) {
+      clearMarkers();
+
+      const overpassUrl = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`;
+      const resp = await fetch(overpassUrl);
+      const data = await resp.json();
+
+      data.elements.forEach(e => {
+        if (e.type === "node") {
+          L.marker([e.lat, e.lon])
+            .bindPopup(e.tags?.name || "未知地点")
+            .addTo(markerLayer);
+        }
+      });
+    }
+
+    // 地铁
+    function searchSubway() {
+      const q = `[out:json][timeout:25];
+        (
+          node["station"="subway"](around:3000,${lat},${lon});
+        );
+        out body;`;
+      searchPOI(q);
+    }
+
+    // 商场
+    function searchMall() {
+      const q = `[out:json][timeout:25];
+        (
+          node["shop"="mall"](around:3000,${lat},${lon});
+          node["building"="retail"](around:3000,${lat},${lon});
+        );
+        out body;`;
+      searchPOI(q);
+    }
+
+    // 餐厅
+    function searchFood() {
+      const q = `[out:json][timeout:25];
+        (
+          node["amenity"="restaurant"](around:3000,${lat},${lon});
+          node["amenity"="fast_food"](around:3000,${lat},${lon});
+        );
+        out body;`;
+      searchPOI(q);
+    }
+
+  </script>
+</body>
+</html>

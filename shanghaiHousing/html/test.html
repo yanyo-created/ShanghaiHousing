@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <input id="prompt" type="text" placeholder="请输入 提示词">
+    <button onclick="fetchData()">点我获取数据</button>
+
+    <script>
+        // 1. 定义全局变量，存后端数据
+        let userRequest = 0;
+        let originalData = [];
+        let x = 0;
+        // -------------------
+        // 第一步：发请求拿数据
+        // -------------------
+        function fetchData() {
+            let userRequest = document.getElementById('prompt').value;
+            if (!userRequest) {
+                alert("请输入内容，不能为空！");
+                return;
+            }
+            alert(userRequest);
+            fetch("http://127.0.0.1:5000/search", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(userRequest)
+            })
+            .then(res => res.json())
+            .then(result => {
+                console.log(result)
+            });
+        }
+    </script>
+</body>
+</html>

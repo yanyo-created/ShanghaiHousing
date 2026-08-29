@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>静安租房房源目录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+        .house-block {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .house-block h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        .info {
+            line-height: 1.7;
+            color: #444;
+        }
+        .info span {
+            color: #666;
+            margin-right: 8px;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="title">静安租房房源列表</h1>
+    <button onclick="renderHouses()">hello</button>
+    <div id="house-list"></div>
+
+    <script>
+        // 你的全部房源数据（一个变量存储）
+               // 1. 定义全局变量，存后端数据
+        let userRequest = 0;
+        let originalData = [];
+        let x = 0;
+        // -------------------
+        // 第一步：发请求拿数据
+        // -------------------
+        function fetchData() {
+            fetch("http://127.0.0.1:5000/search", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify()
+            })
+            .then(res => res.json())
+            .then(result => {
+                console.log(result);
+                originalData = result;
+                renderHouses();
+            });
+        }
+
+        // 动态渲染所有房源
+        function renderHouses() {
+            const list = document.getElementById('house-list');
+            let html = '';
+            let houses = originalData;
+
+            for (let i = 0; i < houses.length; i++) {
+                const h = houses[i]; // 索引提取单个房源
+                html += `
+                <div class="house-block">
+                    <h3>${h.title}</h3>
+                    <div class="info">
+                        <p><span>房源ID：</span>${h.house_code}</p>
+                        <p><span>租金：</span>${h.price} 元/月</p>
+                        <p><span>小区：</span>${h.compound_name}</p>
+                        <p><span>面积：</span>${h.area_sqm} ㎡</p>
+                        <p><span>坐标：</span>${h.coordinate}</p>
+                        <p><span>链接：</span><a href="${h.link}" target="_blank">${h.link}</a></p>
+                    </div>
+                </div>
+                `;
+            }
+
+            list.innerHTML = html;
+        }
+
+        // 页面加载后执行
+<!--        window.onload = renderHouses;-->
+        window.onload = fetchData;
+    </script>
+</body>
+</html>
